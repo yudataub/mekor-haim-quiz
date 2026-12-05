@@ -802,8 +802,8 @@ function soundGrand() {
 /* הַקְרָאַת מִשְׁפַּט הָעִדּוּד בְּקוֹל גֶּבֶר מֻקְלָט (Gemini TTS), לֹא רַק בְּכְתַב.
    מַסְלוּלִים כְּתוּבִים כְּמִלּוֹת מֵחָרֹזֶת מְפֹרָשׁוֹת (לֹא מֻרְכָּבוֹת בְּ-JS) - kol/offload.py מַעֲבִיר כָּל mp3 לְאַחְסוֹן
    חִיצוֹנִי וּמַחֲלִיף מַמָּשׁ מַשְׁמָעֻיּוֹת כָּאֵלֶּה בַּדַּף; מַסְלוּל שֶׁנִּבְנֶה דִּינָמִית לֹא יִמָּצֵא וְלֹא יֻחְלַף. */
-var FB_AUDIO = ["", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb1.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb2.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb3.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb4.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb5.mp3",
-  "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb6.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb7.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb8.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb9.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb10.mp3"];
+var FB_AUDIO = ["", "audio/fb1.mp3", "audio/fb2.mp3", "audio/fb3.mp3", "audio/fb4.mp3", "audio/fb5.mp3",
+  "audio/fb6.mp3", "audio/fb7.mp3", "audio/fb8.mp3", "audio/fb9.mp3", "audio/fb10.mp3"];
 var fbAudio = null;
 function speakFb(lvl, src) {   // src: הקלטה של מחמאה מסוימת (שלב 10+, audio/fb10_N.mp3)
   if (!lvl) return;
@@ -832,7 +832,7 @@ var FB_OK = ["", "נָכוֹן ✓", "הִצְלַחְתָּ! ✓", "מְצֻי�
 // רָמָה 10 וּמַעְלָה (S.answered>=10, לֹא רֶצֶף – בְּחִידוֹן אָרֹךְ זֶה קוֹרֶה עֲשָׂרוֹת פְּעָמִים): מַחְמָאָה
 // אַחֶרֶת בְּכָל פַּעַם (draw בְּלִי חֲזָרוֹת), לֹא אוֹתָהּ מִלָּה קְבוּעָה לְכָל אֹרֶךְ הַחִידוֹן
 // כְּתוֹבוֹת מְפֹרָשׁוֹת (לֹא מְחֻבָּרוֹת בְּזְמַן רִיצָה) – kol/offload.py מַחְלִיף אוֹתָן לְכְתוֹבֶת kol-toda-files בְּעֵת הַפִּרְסוּם
-var FB_AUDIO_10 = ["https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb10_1.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb10_2.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb10_3.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb10_4.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb10_5.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb10_6.mp3", "https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/fb10_7.mp3"];
+var FB_AUDIO_10 = ["audio/fb10_1.mp3", "audio/fb10_2.mp3", "audio/fb10_3.mp3", "audio/fb10_4.mp3", "audio/fb10_5.mp3", "audio/fb10_6.mp3", "audio/fb10_7.mp3"];
 var FB_OK_10 = ["אַשְׁרֶיךָ, {n}! 🌍 כָּל הֲלָכָה שֶׁלָּמַדְתָּ מְקָרֶבֶת אוֹתְךָ לְהַשֵּׁם",
   "אֵין עָלֶיךָ, {n}! 👑 אַתָּה מַמָּשׁ בֶּן־בַּיִת בַּהֲלָכוֹת הָאֵלֶּה",
   "כֹּחַ גָּדוֹל, {n}! 🔥 הָרֶצֶף שֶׁלְּךָ מַרְשִׁים מְאוֹד",
@@ -1996,8 +1996,8 @@ function torahWin(then) {
   climbDraw(true);
   $("twName").textContent = S.real ? "כָּל הַכָּבוֹד, " + S.name + "! 🌟" : "כָּל הַכָּבוֹד! 🌟";
   $("torahWin").classList.add("on");
-  var tw = null;   // הַקְרָאָה בְּקוֹל (https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/torah.mp3 – tts_feedback.py, Gemini): "וַיֵּרֶד הַשֵּׁם עַל הַר סִינַי…"
-  try { if (fbAudio) fbAudio.pause(); tw = new Audio("https://www.kol-toda.co.il/kol-toda-files/mekor-haim-quiz/audio/torah.mp3"); if (!voiceOff()) setTimeout(function () { tw.play().catch(function () {}); }, 500); } catch (e) {}
+  var tw = null;   // הַקְרָאָה בְּקוֹל (audio/torah.mp3 – tts_feedback.py, Gemini): "וַיֵּרֶד הַשֵּׁם עַל הַר סִינַי…"
+  try { if (fbAudio) fbAudio.pause(); tw = new Audio("audio/torah.mp3"); if (!voiceOff()) setTimeout(function () { tw.play().catch(function () {}); }, 500); } catch (e) {}
   $("twGo").onclick = function () { try { if (tw) tw.pause(); } catch (e) {} $("torahWin").classList.remove("on"); then(); };
 }
 /* ---------- סיום ---------- */
